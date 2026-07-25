@@ -23,6 +23,9 @@ function handleSearch(event) {
     event.preventDefault();
 
     const inputImage = input.value.trim().toLowerCase();
+    if (!inputImage) {
+    return;
+}
     showLoader();
     
     Promise.resolve().then(() => {
