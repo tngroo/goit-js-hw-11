@@ -1,7 +1,14 @@
+import SimpleLightbox from "simplelightbox";
+import "simplelightbox/dist/simple-lightbox.min.css";
 
 const gallery = document.querySelector(".gallery")
 const loader = document.querySelector(".loader")
     
+const lightbox = new SimpleLightbox(".gallery-link", {
+                captionsData: "alt",
+                captionDelay: 250,
+                captionPosition: "bottom" ,
+                });
 
 function createGallery(images) {
     const markup = images.map(image => `
@@ -21,8 +28,9 @@ alt="${image.tags}"/>
 </div>
 </li>`).join("");
     gallery.insertAdjacentHTML("beforeend", markup)
-    
+    lightbox.refresh();
 }
+
 
 
 
