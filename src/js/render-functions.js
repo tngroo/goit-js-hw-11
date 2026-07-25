@@ -1,0 +1,41 @@
+
+const gallery = document.querySelector(".gallery")
+const loader = document.querySelector(".loader")
+    
+
+function createGallery(images) {
+    const markup = images.map(image => `
+<li class="gallery-item">
+<a class="gallery-link" href=${image.largeImageURL}>
+<img 
+class="gallery-image"
+src="${image.webformatURL}"
+data-source="${image.largeImageURL}"
+alt="${image.tags}"/>
+</a>
+<div class="info-box">
+<p class="info">Likes: ${image.likes}</p>
+<p class="info">Views: ${image.views}</p>
+<p class="info">Comments: ${image.comments}</p>
+<p class="info">Downloads: ${image.downloads}</p>
+</div>
+</li>`).join("");
+    gallery.insertAdjacentHTML("beforeend", markup)
+    
+}
+
+
+
+function clearGallery() {
+    gallery.innerHTML = "";
+}
+
+function showLoader() {
+    loader.classList.remove("hidden")
+}
+
+function hideLoader() {
+    loader.classList.add("hidden")
+}
+
+export { createGallery, clearGallery, showLoader, hideLoader };
